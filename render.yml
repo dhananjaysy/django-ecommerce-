@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name:ecommerce
+    env:python
+    buildCommand:"pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate"
+    startCommand: "gunicorn ecomerce.wsgi:application"
+    envVars:
+    - key: SECRET-KEY
+      generateValue: true
+    - key: DEBUG
+      value: "FALSE"
+    - key: ALLOWED_HOSTS
+      value: ".onrender.com"
+    - key: PYTHON_VERSION
+      value: "3.12.2"
